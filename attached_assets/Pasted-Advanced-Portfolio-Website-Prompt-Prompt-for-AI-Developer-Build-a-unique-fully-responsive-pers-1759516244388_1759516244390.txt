@@ -1,0 +1,135 @@
+Advanced Portfolio Website Prompt
+
+Prompt for AI / Developer:
+
+Build a unique, fully responsive personal portfolio website in Next.js using Pages Router and SCSS Modules. It should be modern, interactive, and professional, suitable for a frontend developer portfolio. The website should look perfect on desktop, laptop, tablet, and mobile screens with breakpoints: 1599px, 1366px, 1199px, 1024px, 767px, 479px.
+
+Requirements
+
+1. General:
+
+Fully responsive using SCSS modules.
+
+Smooth animations using Framer Motion (no GSAP).
+
+Light and modern UI, minimal yet professional.
+
+Include SEO-friendly metadata and JSON-LD structured data for personal portfolio.
+
+Fully functional dark mode toggle.
+
+All sections and pages accessible via a top navigation bar with smooth scroll.
+
+2. Pages & Sections
+
+Home Page (/):
+
+Hero section with:
+
+Full-width background image or gradient.
+
+Name, designation (e.g., “Frontend Developer”), tagline.
+
+Call-to-action buttons (“View Projects”, “Contact Me”).
+
+Animated profile image.
+
+Skills badges with hover effects.
+
+About Page (/about):
+
+Professional summary.
+
+Education & experience timeline.
+
+Fun facts or achievements cards.
+
+Animated progress bars for skill proficiency.
+
+Projects Page (/projects):
+
+Grid of projects (image, title, description, tech stack, live/demo links, GitHub links).
+
+Filter projects by category (React, Next.js, UI/UX, etc.).
+
+Hover animations for project cards.
+
+Modal popup or lightbox for project details.
+
+Services Page (/services):
+
+List services offered (e.g., Web Development, UI/UX Design, Consulting).
+
+Each service card with icon, title, description.
+
+Hover and slide-in animations.
+
+Blog Page (/blog) (Optional):
+
+List of blog posts fetched from markdown files or headless CMS.
+
+Search/filter by tags.
+
+Each blog post card has title, snippet, date, and read more link.
+
+Contact Page (/contact):
+
+Contact form with Name, Email, Message (validations).
+
+Social media icons.
+
+Google Maps embedded or address card.
+
+Success message animation on submit.
+
+Footer:
+
+Quick links to pages.
+
+Social media links with hover animations.
+
+Copyright notice.
+
+3. Components
+
+Reusable Navbar with active link highlighting.
+
+Responsive Footer.
+
+Reusable ProjectCard, ServiceCard, BlogCard.
+
+Smooth scroll and scroll-to-top button.
+
+Dark/Light mode toggle button.
+
+4. Styling
+
+Use SCSS Modules only.
+
+Fully responsive for breakpoints: 1599px, 1366px, 1199px, 1024px, 767px, 479px.
+
+Modern typography with Google Fonts.
+
+Smooth transitions and hover effects.
+
+Flexbox/Grid layout for sections.
+
+5. Extra Features
+
+Loader/Skeleton for pages (optional).
+
+Animated skill charts (e.g., circular progress bars).
+
+Interactive timeline in About page.
+
+Lazy loading images for performance.
+
+6. Deliverables
+
+Complete Next.js project using Pages Router.
+
+SCSS Modules for all styling.
+
+Fully responsive across all devices.
+
+Well-structured folder layout:
