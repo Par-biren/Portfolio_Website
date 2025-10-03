@@ -1,39 +1,9 @@
 import { motion } from 'framer-motion';
 import ServiceCard from '@/components/ServiceCard';
 import { Code2, Palette, Smartphone, Rocket, Database, Settings } from 'lucide-react';
+import { services } from '@shared/data/portfolio';
 
-const services = [
-  {
-    icon: Code2,
-    title: 'Web Development',
-    description: 'Building fast, responsive, and scalable web applications using React, Next.js, and modern web technologies.',
-  },
-  {
-    icon: Palette,
-    title: 'UI/UX Design',
-    description: 'Creating beautiful, intuitive interfaces with a focus on user experience and modern design principles.',
-  },
-  {
-    icon: Smartphone,
-    title: 'Mobile Development',
-    description: 'Developing cross-platform mobile applications with React Native for iOS and Android.',
-  },
-  {
-    icon: Rocket,
-    title: 'Performance Optimization',
-    description: 'Optimizing web applications for speed, SEO, and better user experience with proven techniques.',
-  },
-  {
-    icon: Database,
-    title: 'API Integration',
-    description: 'Seamless integration with third-party APIs, databases, and backend services for dynamic applications.',
-  },
-  {
-    icon: Settings,
-    title: 'Technical Consulting',
-    description: 'Providing expert guidance on technology stack selection, architecture, and best practices.',
-  },
-];
+const serviceIcons = [Code2, Palette, Smartphone, Rocket, Database, Settings];
 
 export default function Services() {
   return (
@@ -56,7 +26,12 @@ export default function Services() {
         {/* Services Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
           {services.map((service, index) => (
-            <ServiceCard key={service.title} {...service} index={index} />
+            <ServiceCard 
+              key={service.title} 
+              icon={serviceIcons[index]} 
+              {...service} 
+              index={index} 
+            />
           ))}
         </div>
 

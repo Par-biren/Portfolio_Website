@@ -2,24 +2,25 @@ import { motion } from 'framer-motion';
 import ContactForm from '@/components/ContactForm';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { Card } from '@/components/ui/card';
+import { personalInfo } from '@shared/data/portfolio';
 
 const contactInfo = [
   {
     icon: Mail,
     title: 'Email',
-    content: 'hello@portfolio.dev',
-    link: 'mailto:hello@portfolio.dev',
+    content: personalInfo.email,
+    link: `mailto:${personalInfo.email}`,
   },
   {
     icon: Phone,
     title: 'Phone',
-    content: '+1 (555) 123-4567',
-    link: 'tel:+15551234567',
+    content: personalInfo.phone,
+    link: `tel:${personalInfo.phone.replace(/\D/g, '')}`,
   },
   {
     icon: MapPin,
     title: 'Location',
-    content: 'San Francisco, CA',
+    content: personalInfo.location,
     link: null,
   },
 ];

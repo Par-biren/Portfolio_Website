@@ -1,15 +1,11 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Download } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'wouter';
 import SkillBadge from '@/components/SkillBadge';
+import { personalInfo, skills } from '@shared/data/portfolio';
 import profileImage from '@assets/generated_images/Professional_developer_portrait_headshot_c9095166.png';
 import heroBackground from '@assets/generated_images/Hero_section_gradient_background_3201b5f7.png';
-
-const skills = [
-  'React', 'TypeScript', 'Next.js', 'Node.js', 
-  'Tailwind CSS', 'Framer Motion', 'GraphQL', 'AWS'
-];
 
 export default function Home() {
   return (
@@ -40,7 +36,7 @@ export default function Home() {
                 className="inline-block mb-4"
               >
                 <div className="px-4 py-2 bg-primary/10 border border-primary/20 rounded-full text-sm font-medium text-primary">
-                  Available for freelance
+                  {personalInfo.availability}
                 </div>
               </motion.div>
 
@@ -51,9 +47,12 @@ export default function Home() {
                 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight"
                 data-testid="text-hero-title"
               >
-                Frontend
-                <br />
-                Developer
+                {personalInfo.title.split(' ').map((word, i) => (
+                  <span key={i}>
+                    {word}
+                    {i < personalInfo.title.split(' ').length - 1 && <br />}
+                  </span>
+                ))}
               </motion.h1>
 
               <motion.p
@@ -63,8 +62,7 @@ export default function Home() {
                 className="text-xl text-muted-foreground mb-8 max-w-xl"
                 data-testid="text-hero-subtitle"
               >
-                Crafting beautiful, responsive, and performant web experiences
-                with modern technologies.
+                {personalInfo.tagline}
               </motion.p>
 
               <motion.div
@@ -92,7 +90,7 @@ export default function Home() {
                 transition={{ delay: 0.7 }}
                 className="flex flex-wrap gap-2"
               >
-                {skills.map((skill, index) => (
+                {skills.primary.map((skill, index) => (
                   <SkillBadge key={skill} skill={skill} index={index} />
                 ))}
               </motion.div>

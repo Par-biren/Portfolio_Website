@@ -3,49 +3,9 @@ import TimelineItem from '@/components/TimelineItem';
 import AchievementCard from '@/components/AchievementCard';
 import SkillProgress from '@/components/SkillProgress';
 import { Award, Users, Coffee, Star } from 'lucide-react';
+import { timeline, achievements, skills, aboutMe } from '@shared/data/portfolio';
 
-const timeline = [
-  {
-    year: '2023 - Present',
-    title: 'Senior Frontend Developer',
-    organization: 'Tech Innovations Inc.',
-    description: 'Leading frontend architecture and mentoring junior developers. Building scalable React applications.',
-  },
-  {
-    year: '2021 - 2023',
-    title: 'Frontend Developer',
-    organization: 'Digital Solutions Co.',
-    description: 'Developed responsive web applications using React, TypeScript, and modern CSS frameworks.',
-  },
-  {
-    year: '2019 - 2021',
-    title: 'Junior Web Developer',
-    organization: 'Creative Agency',
-    description: 'Started my journey building landing pages and small web applications for clients.',
-  },
-  {
-    year: '2019',
-    title: 'Computer Science Degree',
-    organization: 'University of Technology',
-    description: 'Graduated with honors, specializing in web development and software engineering.',
-  },
-];
-
-const achievements = [
-  { icon: Award, number: '50+', label: 'Projects Completed' },
-  { icon: Users, number: '30+', label: 'Happy Clients' },
-  { icon: Coffee, number: '1000+', label: 'Cups of Coffee' },
-  { icon: Star, number: '15+', label: 'Awards Won' },
-];
-
-const skills = [
-  { skill: 'React & Next.js', percentage: 95 },
-  { skill: 'TypeScript', percentage: 90 },
-  { skill: 'UI/UX Design', percentage: 85 },
-  { skill: 'Node.js & APIs', percentage: 80 },
-  { skill: 'CSS & Tailwind', percentage: 95 },
-  { skill: 'Testing & DevOps', percentage: 75 },
-];
+const achievementIcons = [Award, Users, Coffee, Star];
 
 export default function About() {
   return (
@@ -75,17 +35,11 @@ export default function About() {
         >
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl font-bold mb-6">Professional Summary</h2>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              With over 5 years of experience in frontend development, I specialize in
-              building modern, responsive web applications using React, TypeScript, and
-              cutting-edge web technologies. My passion lies in transforming complex
-              problems into simple, beautiful, and intuitive designs.
-            </p>
-            <p className="text-muted-foreground leading-relaxed">
-              I believe in writing clean, maintainable code and staying up-to-date with
-              the latest industry trends. When I'm not coding, you can find me
-              contributing to open-source projects or exploring new design patterns.
-            </p>
+            {aboutMe.summary.map((paragraph, index) => (
+              <p key={index} className="text-muted-foreground leading-relaxed mb-4">
+                {paragraph}
+              </p>
+            ))}
           </div>
         </motion.div>
 
@@ -99,7 +53,12 @@ export default function About() {
           <h2 className="text-3xl font-bold mb-12 text-center">Achievements</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {achievements.map((achievement, index) => (
-              <AchievementCard key={index} {...achievement} index={index} />
+              <AchievementCard 
+                key={index} 
+                icon={achievementIcons[index]} 
+                {...achievement} 
+                index={index} 
+              />
             ))}
           </div>
         </motion.div>
@@ -138,7 +97,7 @@ export default function About() {
         >
           <h2 className="text-3xl font-bold mb-12 text-center">Technical Skills</h2>
           <div className="max-w-3xl mx-auto space-y-6">
-            {skills.map((skill, index) => (
+            {skills.technical.map((skill, index) => (
               <SkillProgress key={skill.skill} {...skill} index={index} />
             ))}
           </div>

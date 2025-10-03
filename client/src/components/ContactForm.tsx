@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
+import { useMutation } from '@tanstack/react-query';
+import { insertContactSubmissionSchema } from '@shared/schema';
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -14,21 +15,22 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, Loader2 } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+import { apiRequest } from '@/lib/queryClient';
 
-const contactSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Please enter a valid email'),
-  message: z.string().min(10, 'Message must be at least 10 characters'),
-});
-
-type ContactFormValues = z.infer<typeof contactSchema>;
+type ContactFormValues = {
+  name: string;
+  email: string;
+  message: string;
+};
 
 export default function ContactForm() {
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const { toast } = useToast();
 
   const form = useForm<ContactFormValues>({
-    resolver: zodResolver(contactSchema),
+    resolver: zodResolver(insertContactSubmissionSchema),
     defaultValues: {
       name: '',
       email: '',
@@ -36,11 +38,27 @@ export default function ContactForm() {
     },
   });
 
+  const submitMutation = useMutation({
+    mutationFn: async (data: ContactFormValues) => {
+      const res = await apiRequest('POST', '/api/contact', data);
+      return await res.json();
+    },
+    onSuccess: () => {
+      setIsSubmitted(true);
+      form.reset();
+      setTimeout(() => setIsSubmitted(false), 5000);
+    },
+    onError: (error) => {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: error instanceof Error ? error.message : 'Failed to send message',
+      });
+    },
+  });
+
   const onSubmit = (data: ContactFormValues) => {
-    console.log('Contact form submitted:', data);
-    setIsSubmitted(true);
-    form.reset();
-    setTimeout(() => setIsSubmitted(false), 5000);
+    submitMutation.mutate(data);
   };
 
   return (
@@ -111,8 +129,16 @@ export default function ContactForm() {
             size="lg" 
             className="w-full md:w-auto"
             data-testid="button-submit"
+            disabled={submitMutation.isPending}
           >
-            Send Message
+            {submitMutation.isPending ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Sending...
+              </>
+            ) : (
+              'Send Message'
+            )}
           </Button>
         </form>
       </Form>

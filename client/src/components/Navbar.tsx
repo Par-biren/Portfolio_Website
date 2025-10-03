@@ -37,9 +37,9 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="flex items-center justify-between h-16 md:h-20">
           <Link href="/" data-testid="link-home">
-            <a className="text-xl md:text-2xl font-bold tracking-tight hover-elevate active-elevate-2 px-3 py-2 rounded-md -ml-3">
+            <span className="text-xl md:text-2xl font-bold tracking-tight hover-elevate active-elevate-2 px-3 py-2 rounded-md -ml-3 cursor-pointer inline-block">
               Portfolio
-            </a>
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -48,7 +48,7 @@ export default function Navbar() {
               const isActive = location === link.href;
               return (
                 <Link key={link.href} href={link.href} data-testid={`link-${link.label.toLowerCase()}`}>
-                  <a className="relative px-4 py-2 text-sm font-medium transition-colors hover-elevate active-elevate-2 rounded-md">
+                  <span className="relative px-4 py-2 text-sm font-medium transition-colors hover-elevate active-elevate-2 rounded-md cursor-pointer inline-block">
                     {link.label}
                     {isActive && (
                       <motion.div
@@ -57,7 +57,7 @@ export default function Navbar() {
                         transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                       />
                     )}
-                  </a>
+                  </span>
                 </Link>
               );
             })}
@@ -101,15 +101,15 @@ export default function Navbar() {
                 const isActive = location === link.href;
                 return (
                   <Link key={link.href} href={link.href}>
-                    <a
+                    <span
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className={`block px-4 py-3 rounded-md text-sm font-medium transition-colors hover-elevate active-elevate-2 ${
+                      className={`block px-4 py-3 rounded-md text-sm font-medium transition-colors hover-elevate active-elevate-2 cursor-pointer ${
                         isActive ? 'bg-primary text-primary-foreground' : ''
                       }`}
                       data-testid={`mobile-link-${link.label.toLowerCase()}`}
                     >
                       {link.label}
-                    </a>
+                    </span>
                   </Link>
                 );
               })}
